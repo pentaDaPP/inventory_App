@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#494451">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- INFORMACIÓN DEL PRODUCTO -->
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtNombrePedido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Producto"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtExistenciaPedido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Disponible: 0"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/txtPrecioPedido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Precio: $0.00"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/txtSubtotalPedido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Subtotal: $0.00"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <!-- BOTÓN MENOS -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMenos"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="−"
+            android:textSize="23sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:gravity="center"
+            app:cornerRadius="22dp"
+            app:backgroundTint="#393541"/>
+
+        <!-- CANTIDAD -->
+
+        <TextView
+            android:id="@+id/txtCantidadPedido"
+            android:layout_width="36dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="0"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <!-- BOTÓN MÁS -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMas"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="+"
+            android:textSize="23sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:gravity="center"
+            app:cornerRadius="22dp"
+            app:backgroundTint="#7152B5"/>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
