@@ -18,7 +18,7 @@ import com.example.myapp.data.model.DetallePedido
         DetallePedido::class
     ],
     version = 2,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 

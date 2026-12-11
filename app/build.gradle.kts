@@ -9,7 +9,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.myapp"
+        applicationId = "com.pentadapp.inventory"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
@@ -32,6 +32,9 @@ android {
 
 kapt {
     correctErrorTypes = true
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
 }
 
 
@@ -55,4 +58,6 @@ dependencies {
     implementation("androidx.room:room-runtime:2.7.2")
     implementation("androidx.room:room-ktx:2.7.2")
     kapt("androidx.room:room-compiler:2.7.2")
+
+    testImplementation("junit:junit:4.13.2")
 }
