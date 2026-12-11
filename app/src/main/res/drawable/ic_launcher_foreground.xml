@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Caja isométrica: contenido dentro de la zona segura de 66dp del icono adaptativo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Cara superior -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,32.27 L77.68,43.91 L54,55.55 L30.32,43.91 Z" />
+
+    <!-- Cara izquierda -->
+    <path
+        android:fillColor="#E7DEF6"
+        android:pathData="M30.32,43.91 L54,55.55 L54,81.17 L30.32,69.53 Z" />
+
+    <!-- Cara derecha -->
+    <path
+        android:fillColor="#C9B8E6"
+        android:pathData="M77.68,43.91 L54,55.55 L54,81.17 L77.68,69.53 Z" />
+
+</vector>
