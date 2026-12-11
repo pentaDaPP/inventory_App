@@ -1,9 +1,29 @@
-build/
-.platform/
+# Gradle
 .gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Configuración local del SDK (nunca se sube)
 local.properties
+
+# Artefactos de compilación
 *.apk
 *.aab
+*.ap_
+*.dex
+*.class
+
+# Firmas
 *.jks
 *.keystore
+
+# Sistema operativo
 .DS_Store
+Thumbs.db
