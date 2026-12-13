@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "com.example.myapp"
     compileSdk = 36
+    buildToolsVersion = "36.1.0"
 
     defaultConfig {
         applicationId = "com.pentadapp.inventory"
@@ -27,6 +28,16 @@ android {
 
     buildFeatures {
         viewBinding = true
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
     }
 }
 

@@ -1,9 +1,11 @@
+# Modelo de proyecto de CodeAssist.
+# Mantener sincronizado con build.gradle.kts (versiones, applicationId y dependencias).
 version = 2
 
 [module]
 type = "android-app"
 name = "app"
-languageLevel = "JAVA_8"
+languageLevel = "JAVA_17"
 output = "build/classes"
 
 [sourceSets.androidTest]
@@ -44,11 +46,13 @@ java = ["src/test/java", "src/test/kotlin"]
 resources = ["src/test/resources"]
 
 [dependencies]
-implementation = ["androidx.core:core-ktx:1.16.0", "androidx.appcompat:appcompat:1.7.1", "androidx.concurrent:concurrent-futures:1.1.0", "com.google.android.material:material:1.12.0", "androidx.recyclerview:recyclerview:1.4.0", "androidx.databinding:viewbinding:8.11.1", "org.jetbrains.kotlin:kotlin-stdlib:2.0.21", "androidx.lifecycle:lifecycle-livedata-ktx:2.9.1", "androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.1", "androidx.activity:activity-ktx:1.10.1", "androidx.savedstate:savedstate:1.3.2", "androidx.room:room-runtime:2.7.2", "androidx.room:room-ktx:2.7.2", "kotlin-stdlib"]
+implementation = ["androidx.core:core-ktx:1.16.0", "androidx.appcompat:appcompat:1.7.1", "androidx.concurrent:concurrent-futures:1.1.0", "com.google.android.material:material:1.12.0", "androidx.recyclerview:recyclerview:1.4.0", "androidx.databinding:viewbinding:8.11.1", "org.jetbrains.kotlin:kotlin-stdlib:2.0.21", "androidx.lifecycle:lifecycle-livedata-ktx:2.9.1", "androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.1", "androidx.activity:activity-ktx:1.10.1", "androidx.savedstate:savedstate:1.3.2", "androidx.room:room-runtime:2.7.2", "androidx.room:room-ktx:2.7.2"]
 compileOnly = ["androidx.room:room-compiler:2.7.2"]
+testImplementation = ["junit:junit:4.13.2"]
 
 [android]
 namespace = "com.example.myapp"
+applicationId = "com.pentadapp.inventory"
 compileSdk = 36
 minSdk = 23
 targetSdk = 35
