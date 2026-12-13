@@ -1,6 +1,5 @@
 package com.example.myapp.ui
 
-import android.icu.number.Precision
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,7 +24,7 @@ class ProductoAdapter(
         val precio: TextView = view.findViewById(R.id.txtPrecio)
         val precioTotal: TextView = view.findViewById(R.id.txtPrecioTotal)
         val editar: MaterialButton = view.findViewById(R.id.btnEditar)
-        
+
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductoViewHolder {
@@ -36,13 +35,13 @@ class ProductoAdapter(
 
     override fun onBindViewHolder(holder: ProductoViewHolder, position: Int) {
         val producto = lista[position]
-        val total= producto.precioTotal 
+        val formato = NumberFormat.getCurrencyInstance(Locale.US)
+
         holder.nombre.text = producto.nombre
         holder.cantidad.text = "Existencia: ${producto.cantidad}"
-        holder.precio.text = "Precio: ${NumberFormat.getCurrencyInstance(Locale.US).format(producto.precio)}"
-        holder.precioTotal.text = "Total : %.2f" .format(total)
-        
-        
+        holder.precio.text = "Precio: ${formato.format(producto.precio)}"
+        holder.precioTotal.text = "Total: ${formato.format(producto.precioTotal)}"
+
         holder.editar.setOnClickListener { alEditar(producto) }
         holder.itemView.setOnLongClickListener {
             alEliminar(producto)

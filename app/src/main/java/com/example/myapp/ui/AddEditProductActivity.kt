@@ -1,6 +1,7 @@
 package com.example.myapp.ui
 
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -9,7 +10,6 @@ import com.example.myapp.data.model.Producto
 import com.example.myapp.viewmodel.ProductoViewModel
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
-import android.widget.TextView
 
 class AddEditProductActivity : AppCompatActivity() {
     private val viewModel: ProductoViewModel by viewModels()
@@ -58,9 +58,7 @@ class AddEditProductActivity : AppCompatActivity() {
                         id = anterior?.id ?: 0,
                         nombre = nombreTexto,
                         cantidad = cantidadNumero,
-                        precio = precioNumero,
-                        
-                        
+                        precio = precioNumero
                     )
                     if (anterior == null) {
                         viewModel.insertar(producto)

@@ -1,4 +1,3 @@
-
 package com.example.myapp.data.model
 
 import androidx.room.Entity

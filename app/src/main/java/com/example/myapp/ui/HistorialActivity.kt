@@ -1,9 +1,7 @@
-
 package com.example.myapp.ui
 
 import android.os.Bundle
 import android.view.Gravity
-import android.view.View
 import android.widget.*
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -136,9 +134,10 @@ class HistorialActivity : AppCompatActivity() {
                 val mensaje = if (detalles.isEmpty()) {
                     "No hay productos registrados en esta venta."
                 } else {
+                    val formato = NumberFormat.getCurrencyInstance(Locale.US)
                     detalles.joinToString("\n\n") {
                         "${it.nombreProducto}\n" +
-                        "${it.cantidad} x ${it.precioUnitario} = ${it.subtotal}"
+                        "${it.cantidad} x ${formato.format(it.precioUnitario)} = ${formato.format(it.subtotal)}"
                     }
                 }
 
