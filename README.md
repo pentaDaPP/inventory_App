@@ -79,6 +79,27 @@ sdk.dir=C:\\Users\\TuUsuario\\AppData\\Local\\Android\\Sdk
 2. Espera el *Gradle Sync*.
 3. Ejecuta la configuración `app` en un emulador o dispositivo.
 
+## Abrir en CodeAssist
+
+El repositorio incluye `app/module.toml`, que es el modelo de proyecto que usa CodeAssist. Para que los dos caminos de compilación generen la misma app, ambos archivos deben estar sincronizados:
+
+| Dato | `app/build.gradle.kts` | `app/module.toml` |
+|---|---|---|
+| applicationId | `com.pentadapp.inventory` | `com.pentadapp.inventory` |
+| compileSdk / targetSdk / minSdk | 36 / 35 / 23 | 36 / 35 / 23 |
+| Java | 17 | `JAVA_17` |
+| Dependencias | Gradle | lista `[dependencies]` |
+
+Si agregas o cambias una dependencia, una versión del SDK o el `applicationId`, actualiza los dos archivos. CodeAssist debe soportar JDK 17 y compileSdk 36; si tu versión no lo hace, compila con Android Studio o con el CI.
+
+## Descargar el APK
+
+Cada tag `v*` publica automáticamente un APK de depuración en la sección **Releases**:
+
+https://github.com/pentaDaPP/inventory_App/releases
+
+Ese APK sirve para probar en un teléfono. Para publicar en Google Play necesitas generar un AAB firmado con tu keystore.
+
 ## Iconos de la aplicación
 
 - API 26+: icono adaptativo en `res/mipmap-anydpi-v26/` con fondo `@color/ic_launcher_background` y primer plano vectorial `@drawable/ic_launcher_foreground`.
@@ -92,13 +113,14 @@ Para cambiar el diseño desde Android Studio: clic derecho en `res` → **New �
 Room versión 2 con las tablas `productos`, `pedidos` y `detalles_pedido`.
 El esquema se exporta a `app/schemas/` para poder escribir y probar migraciones con `MigrationTestHelper`.
 
-## CI
+## CI y releases
 
-`.github/workflows/android.yml` ejecuta las pruebas unitarias y compila el APK de depuración en cada push a `main` y en cada pull request.
+- `.github/workflows/android.yml`: ejecuta las pruebas unitarias y compila el APK de depuración en cada push a `main` y en cada pull request.
+- `.github/workflows/release.yml`: al subir un tag `v*` (por ejemplo `v1.0.0`), compila el APK y lo adjunta al release.
 
 ## applicationId
 
-`com.pentadapp.inventory`. Cámbialo antes de publicar en Google Play si usas otro dominio; el `applicationId` no se puede modificar después de la primera publicación.
+`com.pentadapp.inventory`. Está definido en `app/build.gradle.kts` y en `app/module.toml`; mantén los dos iguales. Cámbialo antes de publicar en Google Play si usas otro dominio, porque no se puede modificar después de la primera publicación.
 
 ## Licencia
 
