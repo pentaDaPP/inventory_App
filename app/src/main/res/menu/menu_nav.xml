@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_inventario"
+        android:icon="@drawable/ic_inventario"
+        android:title="@string/nav_inventario" />
+
+    <item
+        android:id="@+id/nav_pedidos"
+        android:icon="@drawable/ic_pedidos"
+        android:title="@string/nav_pedidos" />
+
+    <item
+        android:id="@+id/nav_semanas"
+        android:icon="@drawable/ic_semanas"
+        android:title="@string/nav_semanas" />
+
+    <item
+        android:id="@+id/nav_historial"
+        android:icon="@drawable/ic_historial"
+        android:title="@string/nav_historial" />
+
+</menu>

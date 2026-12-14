@@ -35,6 +35,14 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.SemanasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.SemanaDetalleActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.MainActivity"
             android:exported="true">
 

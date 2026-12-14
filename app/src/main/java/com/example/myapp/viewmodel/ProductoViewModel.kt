@@ -4,10 +4,13 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapp.data.database.AppDatabase
-import com.example.myapp.data.model.*
+import com.example.myapp.data.model.DetallePedido
+import com.example.myapp.data.model.Pedido
+import com.example.myapp.data.model.Producto
+import com.example.myapp.data.model.ResumenSemana
 import com.example.myapp.data.repository.ProductoRepository
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class ProductoViewModel(application: Application) :
@@ -20,12 +23,12 @@ class ProductoViewModel(application: Application) :
     val productos = repository.productos
     val pedidos = repository.pedidos
 
-    fun insertar(producto: Producto) = viewModelScope.launch {
-        repository.insertar(producto)
+    fun crear(producto: Producto) = viewModelScope.launch {
+        repository.crear(producto)
     }
 
-    fun actualizar(producto: Producto) = viewModelScope.launch {
-        repository.actualizar(producto)
+    fun guardar(anterior: Producto, nuevo: Producto) = viewModelScope.launch {
+        repository.guardar(anterior, nuevo)
     }
 
     fun eliminar(producto: Producto) = viewModelScope.launch {
@@ -58,5 +61,15 @@ class ProductoViewModel(application: Application) :
     suspend fun obtenerDetalles(id: Int) =
         withContext(Dispatchers.IO) {
             repository.obtenerDetalles(id)
+        }
+
+    suspend fun resumenes(cantidad: Int): List<ResumenSemana> =
+        withContext(Dispatchers.IO) {
+            repository.resumenes(cantidad)
+        }
+
+    suspend fun resumenSemana(inicio: Long): ResumenSemana =
+        withContext(Dispatchers.IO) {
+            repository.resumenSemana(inicio)
         }
 }

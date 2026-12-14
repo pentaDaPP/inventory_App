@@ -13,15 +13,23 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.myapp.R
 import com.example.myapp.data.model.Producto
+import com.example.myapp.util.Fechas
+import com.example.myapp.util.Formato
 import com.example.myapp.viewmodel.ProductoViewModel
-import com.google.android.material.button.MaterialButton
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 
 class MainActivity : AppCompatActivity() {
 
     private val viewModel: ProductoViewModel by viewModels()
     private lateinit var adapter: ProductoAdapter
     private lateinit var txtVacio: TextView
-    private lateinit var txtResumen: TextView
+    private lateinit var estadoVacio: View
+    private lateinit var recycler: RecyclerView
+
+    private lateinit var txtProductos: TextView
+    private lateinit var txtUnidades: TextView
+    private lateinit var txtValor: TextView
 
     private var todosLosProductos: List<Producto> = emptyList()
 
@@ -29,41 +37,37 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val recycler = findViewById<RecyclerView>(R.id.recyclerProductos)
-        val btnAgregar = findViewById<MaterialButton>(R.id.btnAgregar)
+        recycler = findViewById(R.id.recyclerProductos)
         val edtBuscar = findViewById<EditText>(R.id.edtBuscar)
+        val fabAgregar = findViewById<ExtendedFloatingActionButton>(R.id.fabAgregar)
 
         txtVacio = findViewById(R.id.txtVacio)
-        txtResumen = findViewById(R.id.txtResumen)
+        estadoVacio = findViewById(R.id.estadoVacio)
+        txtProductos = findViewById(R.id.txtProductos)
+        txtUnidades = findViewById(R.id.txtUnidades)
+        txtValor = findViewById(R.id.txtValor)
 
-        findViewById<MaterialButton>(R.id.btnPedidos)
-            .setOnClickListener {
-                startActivity(Intent(this, PedidosActivity::class.java))
-            }
+        findViewById<TextView>(R.id.txtSubtitulo).text =
+            Fechas.fechaLarga(System.currentTimeMillis())
 
-        findViewById<MaterialButton>(R.id.btnHistorial)
-            .setOnClickListener {
-                startActivity(Intent(this, HistorialActivity::class.java))
-            }
+        findViewById<View>(R.id.btnInformacion).setOnClickListener {
+            mostrarInformacion()
+        }
 
-        findViewById<MaterialButton>(R.id.btnInventario)
-            .setOnClickListener {
-                recycler.scrollToPosition(0)
-            }
+        Navegacion.configurar(
+            this,
+            findViewById<BottomNavigationView>(R.id.navPrincipal),
+            R.id.nav_inventario
+        )
 
         adapter = ProductoAdapter(
             alEditar = { producto ->
                 startActivity(
                     Intent(this, AddEditProductActivity::class.java)
-                        .putExtra(
-                            AddEditProductActivity.EXTRA_ID,
-                            producto.id
-                        )
+                        .putExtra(AddEditProductActivity.EXTRA_ID, producto.id)
                 )
             },
-            alEliminar = { producto ->
-                confirmarEliminacion(producto)
-            }
+            alEliminar = { producto -> confirmarEliminacion(producto) }
         )
 
         recycler.layoutManager = LinearLayoutManager(this)
@@ -74,14 +78,10 @@ class MainActivity : AppCompatActivity() {
             filtrar(edtBuscar.text.toString())
         }
 
-        edtBuscar.addTextChangedListener(
-            SimpleTextWatcher { filtrar(it) }
-        )
+        edtBuscar.addTextChangedListener(SimpleTextWatcher { filtrar(it) })
 
-        btnAgregar.setOnClickListener {
-            startActivity(
-                Intent(this, AddEditProductActivity::class.java)
-            )
+        fabAgregar.setOnClickListener {
+            startActivity(Intent(this, AddEditProductActivity::class.java))
         }
     }
 
@@ -92,12 +92,8 @@ class MainActivity : AppCompatActivity() {
 
         adapter.actualizar(filtrados)
 
-        txtVacio.visibility =
-            if (filtrados.isEmpty()) View.VISIBLE else View.GONE
-
-        txtResumen.text =
-            "${todosLosProductos.size} productos · " +
-            "${todosLosProductos.sumOf { it.cantidad }} unidades"
+        txtVacio.visibility = if (filtrados.isEmpty()) View.VISIBLE else View.GONE
+        estadoVacio.visibility = if (filtrados.isEmpty()) View.VISIBLE else View.GONE
 
         txtVacio.text = if (
             todosLosProductos.isNotEmpty() && filtrados.isEmpty()
@@ -106,6 +102,30 @@ class MainActivity : AppCompatActivity() {
         } else {
             getString(R.string.empty_inventory)
         }
+
+        txtProductos.text = Formato.unidades(todosLosProductos.size)
+        txtUnidades.text = Formato.unidades(todosLosProductos.sumOf { it.cantidad })
+        txtValor.text = Formato.dinero(todosLosProductos.sumOf { it.precioTotal })
+    }
+
+    private fun mostrarInformacion() {
+        val unidades = todosLosProductos.sumOf { it.cantidad }
+        val valor = todosLosProductos.sumOf { it.precioTotal }
+        val agotados = todosLosProductos.count { it.cantidad <= 0 }
+        val bajos = todosLosProductos.count { it.cantidad in 1..5 }
+
+        AlertDialog.Builder(this)
+            .setTitle("Resumen del inventario")
+            .setMessage(
+                "Productos: ${todosLosProductos.size}\n" +
+                    "Unidades en existencia: $unidades\n" +
+                    "Valor del inventario: ${Formato.dinero(valor)}\n\n" +
+                    "Agotados: $agotados\n" +
+                    "Por agotarse (5 o menos): $bajos\n\n" +
+                    "Toca un producto para editarlo. Mantén pulsado para eliminarlo."
+            )
+            .setPositiveButton("Cerrar", null)
+            .show()
     }
 
     private fun confirmarEliminacion(producto: Producto) {
@@ -115,11 +135,7 @@ class MainActivity : AppCompatActivity() {
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Eliminar") { _, _ ->
                 viewModel.eliminar(producto)
-                Toast.makeText(
-                    this,
-                    "Producto eliminado",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(this, "Producto eliminado", Toast.LENGTH_SHORT).show()
             }
             .show()
     }

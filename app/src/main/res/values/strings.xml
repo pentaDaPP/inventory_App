@@ -1,11 +1,35 @@
 <resources>
     <string name="app_name">Inventario</string>
-    <string name="title_inventory">Mi inventario</string>
+    <string name="title_inventory">Inventario</string>
     <string name="add_product">Agregar producto</string>
-    <string name="save">Guardar</string>
-    <string name="update">Actualizar</string>
+    <string name="save">Guardar producto</string>
+    <string name="update">Guardar cambios</string>
     <string name="name_hint">Nombre del producto</string>
-    <string name="quantity_hint">Cantidad en existencia</string>
+    <string name="quantity_hint">Existencia actual</string>
     <string name="price_hint">Precio por unidad</string>
-    <string name="empty_inventory">Todavía no hay productos.\nPulsa “Agregar producto” para comenzar.</string>
+    <string name="empty_inventory">Todavía no hay productos.\nAgrega el primero para empezar.</string>
+
+    <string name="nav_inventario">Inventario</string>
+    <string name="nav_pedidos">Pedidos</string>
+    <string name="nav_semanas">Semanas</string>
+    <string name="nav_historial">Historial</string>
+
+    <string name="semanas_titulo">Semanas</string>
+    <string name="cierre_semanal">Cierre semanal</string>
+    <string name="semana_actual">Actual</string>
+    <string name="entro">Entró</string>
+    <string name="vendio">Vendió</string>
+    <string name="quedo">Quedó</string>
+    <string name="existencia">Existencia</string>
+    <string name="agotado">Agotado</string>
+    <string name="producto">Producto</string>
+    <string name="total">Total</string>
+
+    <string name="nuevo_pedido">Nuevo pedido</string>
+    <string name="buscar_producto">Buscar producto</string>
+    <string name="finalizar_pedido">Finalizar pedido</string>
+    <string name="historial_titulo">Historial de ventas</string>
+    <string name="ver_productos">Ver productos</string>
+    <string name="eliminar_pedido">Eliminar venta</string>
+    <string name="eliminar_todo">Borrar todo el historial</string>
 </resources>

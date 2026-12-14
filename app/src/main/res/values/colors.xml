@@ -5,4 +5,28 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#1C1B1F</color>
     <color name="ic_launcher_background">#6750A4</color>
+
+    <!-- Superficies -->
+    <color name="app_bg">#FEF7FF</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E3DAEC</color>
+    <color name="nav_bg">#FFFFFF</color>
+    <color name="step_bg">#EDE6F4</color>
+    <color name="status_bg">#4F378B</color>
+    <color name="card_current">#EFE6FA</color>
+    <color name="card_current_stroke">#CBB9E8</color>
+
+    <!-- Marca -->
+    <color name="brand_primary">#6750A4</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_container">#EADDFF</color>
+    <color name="brand_on_container">#21005D</color>
+
+    <!-- Estados de existencias -->
+    <color name="stock_ok">#176B45</color>
+    <color name="stock_low">#8A5A00</color>
+    <color name="stock_out">#B3261E</color>
+    <color name="chip_ok_bg">#D7F2E3</color>
+    <color name="chip_low_bg">#FFEFC7</color>
+    <color name="chip_out_bg">#F9DEDC</color>
 </resources>

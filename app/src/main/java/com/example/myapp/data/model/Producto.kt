@@ -1,5 +1,6 @@
 package com.example.myapp.data.model
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -10,5 +11,7 @@ data class Producto(
     val nombre: String,
     val cantidad: Int,
     val precio: Double,
-    val precioTotal: Double = cantidad * precio
+    val precioTotal: Double = cantidad * precio,
+    @ColumnInfo(defaultValue = "1")
+    val activo: Int = 1
 )

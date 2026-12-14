@@ -31,6 +31,9 @@ class AddEditProductActivity : AppCompatActivity() {
         val guardar = findViewById<MaterialButton>(R.id.btnGuardar)
         val id = intent.getIntExtra(EXTRA_ID, -1)
 
+        findViewById<android.view.View>(R.id.btnVolverProducto)
+            .setOnClickListener { finish() }
+
         if (id != -1) {
             titulo.text = "Editar producto"
             guardar.text = getString(R.string.update)
@@ -50,22 +53,34 @@ class AddEditProductActivity : AppCompatActivity() {
 
             when {
                 nombreTexto.isBlank() -> nombre.error = "Escribe un nombre"
-                cantidadNumero == null || cantidadNumero < 0 -> cantidad.error = "Usa una cantidad válida"
-                precioNumero == null || precioNumero < 0 -> precio.error = "Usa un precio válido"
+                cantidadNumero == null || cantidadNumero < 0 ->
+                    cantidad.error = "Usa una cantidad válida"
+
+                precioNumero == null || precioNumero < 0 ->
+                    precio.error = "Usa un precio válido"
+
                 else -> {
                     val anterior = productoActual
                     val producto = Producto(
                         id = anterior?.id ?: 0,
                         nombre = nombreTexto,
                         cantidad = cantidadNumero,
-                        precio = precioNumero
+                        precio = precioNumero,
+                        precioTotal = cantidadNumero * precioNumero,
+                        activo = anterior?.activo ?: 1
                     )
+
                     if (anterior == null) {
-                        viewModel.insertar(producto)
+                        viewModel.crear(producto)
                     } else {
-                        viewModel.actualizar(producto)
+                        viewModel.guardar(anterior, producto)
                     }
-                    Toast.makeText(this, if (anterior == null) "Producto guardado" else "Producto actualizado", Toast.LENGTH_SHORT).show()
+
+                    Toast.makeText(
+                        this,
+                        if (anterior == null) "Producto guardado" else "Producto actualizado",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     finish()
                 }
             }
